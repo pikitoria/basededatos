@@ -1,4 +1,3 @@
-// Guardado.cs - TXT + MySQL con MySqlConnector
 using System;
 using System.IO;
 using MySqlConnector;
@@ -15,7 +14,6 @@ namespace MascotaVirtual
                 w.WriteLine(DateTime.Now + " - " + texto);
         }
 
-        // CREATE: jugador
         public int CrearJugador(string nombre)
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -30,7 +28,6 @@ namespace MascotaVirtual
             }
         }
 
-        // CREATE: mascota
         public int CrearMascota(int idJugador, string nombreMascota)
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -46,7 +43,6 @@ namespace MascotaVirtual
             }
         }
 
-        // CREATE: guardar cada accion
         public void GuardarAccion(int idMascota, string accion)
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -62,7 +58,6 @@ namespace MascotaVirtual
             }
         }
 
-        // READ: con JOIN
         public void LeerMascotas()
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -80,7 +75,6 @@ namespace MascotaVirtual
             }
         }
 
-        // UPDATE: actualizar numeros
         public void ActualizarMascota(Mascota m, int idMascota)
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -100,7 +94,6 @@ namespace MascotaVirtual
             }
         }
 
-        // DELETE
         public void BorrarSesion(int id)
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -114,7 +107,6 @@ namespace MascotaVirtual
             }
         }
 
-        // STORE PROCEDURE
         public string LlamarAlimentar(int idMascota)
         {
             using (MySqlConnection con = new MySqlConnection(conexion))
@@ -131,4 +123,3 @@ namespace MascotaVirtual
         }
     }
 }
-
