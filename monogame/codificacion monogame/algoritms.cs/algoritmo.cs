@@ -1,9 +1,7 @@
-// Algoritmos.cs - busquedas, ordenamiento y recursion
 namespace MascotaVirtual
 {
     public class Algoritmos
     {
-        // busqueda secuencial O(n)
         public int BuscarSecuencial(string[] n, string buscar)
         {
             for (int i = 0; i < n.Length; i++)
@@ -11,7 +9,6 @@ namespace MascotaVirtual
             return -1;
         }
 
-        // busqueda binaria O(log n), solo si esta ordenado
         public int BuscarBinaria(int[] n, int buscar)
         {
             int ini = 0, fin = n.Length - 1;
@@ -25,7 +22,6 @@ namespace MascotaVirtual
             return -1;
         }
 
-        // burbuja O(n2)
         public void Burbuja(int[] n)
         {
             for (int i = 0; i < n.Length - 1; i++)
@@ -33,7 +29,6 @@ namespace MascotaVirtual
                     if (n[j] > n[j + 1]) { int a = n[j]; n[j] = n[j + 1]; n[j + 1] = a; }
         }
 
-        // ordenamiento por insercion O(n2)
         public void Insercion(int[] n)
         {
             for (int i = 1; i < n.Length; i++)
@@ -45,7 +40,6 @@ namespace MascotaVirtual
             }
         }
 
-        // ordenamiento por seleccion O(n2)
         public void Seleccion(int[] n)
         {
             for (int i = 0; i < n.Length - 1; i++)
@@ -57,10 +51,9 @@ namespace MascotaVirtual
             }
         }
 
-        // recursion: se llama a si misma
         public int SumarFelicidad(int[] f, int n)
         {
-            if (n <= 0) return 0; // caso base
+            if (n <= 0) return 0;
             return f[n - 1] + SumarFelicidad(f, n - 1);
         }
     }
