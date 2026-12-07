@@ -17,12 +17,14 @@ namespace MascotaVirtual
         public int y = 150;
         public int ancho = 150;
         public int alto = 150;
+
         public int velocidadNormal = 2;
         public int velocidadSprint = 5;
         public int velocidad = 2;
         public bool estaCorriendo = false;
         public bool seEstaMoviendo = false;
         public string direccion = "frente";
+
         public int limiteIzquierda = 0;
         public int limiteDerecha = 550;
         public int limiteArriba = 0;
@@ -88,6 +90,7 @@ namespace MascotaVirtual
         public void Update(GameTime gameTime)
         {
             KeyboardState tecla = Keyboard.GetState();
+
             estaCorriendo = tecla.IsKeyDown(Keys.LeftShift) || tecla.IsKeyDown(Keys.RightShift);
 
             if (estaCorriendo)
@@ -108,6 +111,7 @@ namespace MascotaVirtual
                 direccion = "izquierda";
                 seEstaMoviendo = true;
             }
+
             if (tecla.IsKeyDown(Keys.Right) || tecla.IsKeyDown(Keys.D))
             {
                 x += velocidad;
@@ -115,6 +119,7 @@ namespace MascotaVirtual
                 direccion = "derecha";
                 seEstaMoviendo = true;
             }
+
             if (tecla.IsKeyDown(Keys.Up) || tecla.IsKeyDown(Keys.W))
             {
                 y -= velocidad;
@@ -122,6 +127,7 @@ namespace MascotaVirtual
                 direccion = "atras";
                 seEstaMoviendo = true;
             }
+
             if (tecla.IsKeyDown(Keys.Down) || tecla.IsKeyDown(Keys.S))
             {
                 y += velocidad;
@@ -303,7 +309,6 @@ namespace MascotaVirtual
         public void Dibujar(SpriteBatch spriteBatch)
         {
             spriteBatch.Draw(perritoActual, new Rectangle(x, y, ancho, alto), Color.White);
-            
         }
 
         public void Dibujar(SpriteBatch spriteBatch, int dibujarX, int dibujarY)
