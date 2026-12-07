@@ -1,4 +1,3 @@
-// Game1.cs - logica + conexion a MySQL + llama a Visual
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -16,7 +15,6 @@ namespace MascotaVirtual
         Mascota mascota = new Mascota("firulais");
         Estructuras datos = new Estructuras();
         Guardado guardado = new Guardado();
-        Algoritmos algoritmos = new Algoritmos();
 
         float tiempo = 0, tiempoAccesorio = 0;
         int accesorio = -1, salto = 0;
@@ -43,7 +41,7 @@ namespace MascotaVirtual
             graphics.PreferredBackBufferWidth = 700;
             graphics.PreferredBackBufferHeight = 450;
             graphics.ApplyChanges();
-            // CONEXION MYSQL: crea jugador + mascota al arrancar
+
             idJugador = guardado.CrearJugador("jugador1");
             idMascota = guardado.CrearMascota(idJugador, "firulais");
             base.Initialize();
@@ -67,11 +65,9 @@ namespace MascotaVirtual
             mascota.salud += datos.efectos[id, 4];
             mascota.Limitar();
 
-            datos.historial.Push(datos.acciones[id]);
             datos.logs.AddLast(datos.acciones[id]);
             guardado.GuardarTxt(datos.acciones[id]);
 
-            // GUARDA EN MYSQL
             guardado.GuardarAccion(idMascota, datos.acciones[id]);
             guardado.ActualizarMascota(mascota, idMascota);
             if (id == 0) mensaje = guardado.LlamarAlimentar(idMascota);
