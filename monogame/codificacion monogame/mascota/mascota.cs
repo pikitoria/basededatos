@@ -1,5 +1,3 @@
-// Mascota.cs - registro + estado
-// el Estado() es lo que usa Visual.cs para cambiar la cara
 using System;
 
 namespace MascotaVirtual
@@ -37,5 +35,3 @@ namespace MascotaVirtual
         }
     }
 }
-
-
