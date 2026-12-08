@@ -860,8 +860,7 @@ namespace MascotaVirtual
         Mascota mascota = new Mascota("firulais");  // la mascota con sus estadisticas iniciales
         Estructuras datos = new Estructuras();      // acciones, matriz de efectos y listas
         Guardado guardado = new Guardado();         // conexion con MySQL y archivo de texto
-        Algoritmos algoritmos = new Algoritmos();   // algoritmos de busqueda y ordenamiento (declarado, todavia sin usar)
-
+     
         // ---- variables de control ----
         float tiempo = 0;                    // segundos acumulados desde el ultimo "paso del tiempo" (cada 5 s la mascota se desgasta)
         float tiempoAccesorio = 0;           // segundos que le quedan al accesorio/animacion de la ultima accion
