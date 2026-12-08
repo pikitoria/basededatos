@@ -5,7 +5,7 @@
 // Guardado, Visual, Movimiento y Game1) sin cambiar el codigo original,
 // solo agregandole comentarios que explican que hace cada cosa.
 //
-// Orden del archivo:
+// Orden del archivo:0
 //   1. Mascota     -> los datos y el estado de la mascota (struct)
 //   2. Estructuras -> arreglos, matriz y lista enlazada con los datos del juego
 //   3. Algoritmos  -> busquedas, ordenamientos y recursividad
@@ -929,11 +929,8 @@ namespace MascotaVirtual
             mascota.salud += datos.efectos[id, 4];
             mascota.Limitar();                                // corrige para que nada se pase de 0..100
 
-            // ATENCION: datos.historial y datos.eventos NO existen en la clase Estructuras de este proyecto.
-            // Para que compile hay que agregarlos en Estructuras, por ejemplo:
-            //   public List<string> historial = new List<string>();
-            //   public List<string> eventos = new List<string>();
-            datos.historial.Add(datos.acciones[id]);          // agrega el nombre de la accion a la lista "historial"
+           
+           
             datos.logs.AddLast(datos.acciones[id]);           // lo agrega a la lista enlazada de logs
             datos.eventos.Add(datos.acciones[id]);            // lo agrega a la lista "eventos"
             guardado.GuardarTxt(datos.acciones[id]);          // lo escribe en backup.txt con fecha y hora
