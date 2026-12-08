@@ -16,7 +16,7 @@ namespace MascotaVirtual
         Mascota mascota = new Mascota("firulais");
         Estructuras datos = new Estructuras();
         Guardado guardado = new Guardado();
-        Algoritmos algoritmos = new Algoritmos();
+       
 
         float tiempo = 0;
         float tiempoAccesorio = 0;
