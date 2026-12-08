@@ -8,11 +8,10 @@
 // Orden del archivo:0
 //   1. Mascota     -> los datos y el estado de la mascota (struct)
 //   2. Estructuras -> arreglos, matriz y lista enlazada con los datos del juego
-
-//   4. Guardado    -> todo lo que habla con MySQL y con el archivo de texto
-//   5. Visual      -> dibuja la mascota "de cuadrados", las barras y el fondo
-//   6. Movimiento  -> mueve al perrito con el teclado y dibuja sus imagenes
-//   7. Game1       -> la clase principal de MonoGame que une todo
+//   3. Guardado    -> todo lo que habla con MySQL y con el archivo de texto
+//   4. Visual      -> dibuja la mascota "de cuadrados", las barras y el fondo
+//   5. Movimiento  -> mueve al perrito con el teclado y dibuja sus imagenes
+//   6. Game1       -> la clase principal de MonoGame que une todo
 // ============================================================================
 
 // ---------------------------------------------------------------------------
