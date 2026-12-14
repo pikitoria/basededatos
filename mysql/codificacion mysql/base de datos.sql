@@ -142,23 +142,22 @@ VALUES
 ('Se ensucia','Disminuye la higiene'),
 ('Visita al veterinario','Mejora la salud');
 
+INSERT INTO PetStateLogs(IDsession,timestamp,hambre,diversion,higiene,energia,salud)
+VALUES
+(1,'2026-08-05 11:00:00',40,80,50,40,85),
+(1,'2026-08-05 11:30:00',45,90,45,35,85),
+(2,'2026-08-05 15:00:00',55,30,50,45,80),
+(3,'2026-08-06 09:00:00',50,40,50,50,80);
+
+INSERT INTO EventLogs(IDsession,IDevent,timestamp)
+VALUES (1,2,'2026-08-05 10:30:00'),(1,2,'2026-08-05 11:00:00'),
+       (1,4,'2026-08-05 11:30:00'),(2,1,'2026-08-05 14:30:00');
+
 INSERT INTO Sessions(IDplayer,IDpet,inicio,fin,duracion)
 VALUES
 (1,1,'2026-08-05 10:00:00','2026-08-05 12:00:00',120),
 (2,2,'2026-08-05 14:00:00','2026-08-05 15:30:00',90);
-
-INSERT INTO PetStateLogs(
-    IDsession,
-    timestamp,
-    hambre,
-    diversion,
-    higiene,
-    energia,
-    salud
-)
-VALUES
-(1,'2026-08-05 10:00:00',50,50,50,50,80),
-(2,'2026-08-05 14:00:00',50,50,50,50,80);
+(3,3,'2026-08-06 09:00:00','2026-08-06 10:00:00',60);
 
 INSERT INTO SessionResults(
     IDsession,
