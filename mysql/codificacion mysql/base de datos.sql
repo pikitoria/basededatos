@@ -142,10 +142,6 @@ VALUES
 ('Se ensucia','Disminuye la higiene'),
 ('Visita al veterinario','Mejora la salud');
 
-INSERT INTO Sessions(IDplayer,IDpet,inicio,fin,duracion)
-VALUES
-(1,1,'2026-08-05 10:00:00','2026-08-05 12:00:00',120),
-(2,2,'2026-08-05 14:00:00','2026-08-05 15:30:00',90);
 
 INSERT INTO PetStateLogs(
     IDsession,
@@ -177,7 +173,12 @@ VALUES
 -- Una sesion mas: Ana juega con Pipo
 INSERT INTO Sessions(IDplayer,IDpet,inicio,fin,duracion)
 VALUES
-(3,3,'2026-08-06 09:00:00','2026-08-06 10:00:00',60);
+(3,3,'2026-08-06 09:00:00','2026-08-06 10:00:00',60),
+(1,1,'2026-10-06 09:00:00','2026-08-06 11:30:00',60),
+(1,1,'2026-09-06 09:00:00','2026-08-06 12:30:00',60),
+(2,1,'2026-08-08 09:00:00','2026-08-06 11:00:00',60),
+(1,1,'2026-07-07 09:00:00','2026-08-06 10:30:00',60),
+  
 
 -- Firulais sube su diversion; Michi y Pipo quedan mas bajos
 INSERT INTO PetStateLogs(
