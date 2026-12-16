@@ -1,10 +1,4 @@
---- Dado un nombre jugador mostrar cuantos efectos tuvo en cada session si 
-La duracion total de la session fue 200 
-si el Hambre de la mascota fue 50 
-Ordernalos por nombre de mascota descendentemente 
-y la fecha sea mayor al 12-16-2026.
-nombre jugador= parametro mostrar=select Eidlog
-
+DROP DATABASE IF EXISTS MascotaVirtual;
 CREATE DATABASE MascotaVirtual;
 USE MascotaVirtual;
 
@@ -149,6 +143,10 @@ VALUES
 ('Se ensucia','Disminuye la higiene'),
 ('Visita al veterinario','Mejora la salud');
 
+INSERT INTO Sessions(IDplayer,IDpet,inicio,fin,duracion)
+VALUES
+(1,1,'2026-08-05 10:00:00','2026-08-05 12:00:00',120),
+(2,2,'2026-08-05 14:00:00','2026-08-05 15:30:00',90);
 
 INSERT INTO PetStateLogs(
     IDsession,
@@ -177,15 +175,20 @@ VALUES
 -- DATOS DE PRUEBA PARA LA CONSIGNA (diversion y eventos)
 -- ------------------------------------------------------------
 
--- Una sesion mas: Ana juega con Pipo
+-- Sesiones de prueba
 INSERT INTO Sessions(IDplayer,IDpet,inicio,fin,duracion)
 VALUES
 (3,3,'2026-08-06 09:00:00','2026-08-06 10:00:00',60),
-(1,1,'2026-10-06 09:00:00','2026-08-06 11:30:00',60),
-(1,1,'2026-09-06 09:00:00','2026-08-06 12:30:00',60),
-(2,1,'2026-08-08 09:00:00','2026-08-06 11:00:00',60),
-(1,1,'2026-07-07 09:00:00','2026-08-06 10:30:00',60),
-  
+(1,1,'2026-10-06 09:00:00','2026-10-06 10:00:00',60),
+(1,1,'2026-09-06 09:00:00','2026-09-06 10:00:00',60),
+(2,1,'2026-08-08 09:00:00','2026-08-08 10:00:00',60),
+(1,1,'2026-07-07 09:00:00','2026-07-07 10:00:00',60),
+(1,1,'2026-12-17 10:00:00','2026-12-17 13:20:00',200);
+
+-- Resultado de la sesion 8 (duracion total 200)
+INSERT INTO SessionResults(IDsession,felicidad_promedio,duracion_total,estado_final)
+VALUES
+(8,80,200,'Feliz');
 
 -- Firulais sube su diversion; Michi y Pipo quedan mas bajos
 INSERT INTO PetStateLogs(
@@ -201,7 +204,8 @@ VALUES
 (1,'2026-08-05 11:00:00',40,80,50,40,85),
 (1,'2026-08-05 11:30:00',45,90,45,35,85),
 (2,'2026-08-05 15:00:00',55,30,50,45,80),
-(3,'2026-08-06 09:00:00',50,40,50,50,80);
+(3,'2026-08-06 09:00:00',50,40,50,50,80),
+(8,'2026-12-17 10:00:00',50,50,50,50,80);
 
 -- Firulais (sesion 1) tiene 3 eventos, Michi (sesion 2) tiene 1
 INSERT INTO EventLogs(IDsession,IDevent,timestamp)
@@ -209,7 +213,9 @@ VALUES
 (1,2,'2026-08-05 10:30:00'),
 (1,2,'2026-08-05 11:00:00'),
 (1,4,'2026-08-05 11:30:00'),
-(2,1,'2026-08-05 14:30:00');
+(2,1,'2026-08-05 14:30:00'),
+(8,2,'2026-12-17 10:30:00'),
+(8,4,'2026-12-17 11:00:00');
 
 DELIMITER //
 
@@ -576,6 +582,10 @@ END //
 
 DELIMITER ;
 
+-- ------------------------------------------------------------
+-- PROCEDIMIENTO DE LA CONSIGNA
+-- ------------------------------------------------------------
+
 DELIMITER //
 CREATE PROCEDURE sp_mascotadestacada(
     IN p_nombre VARCHAR(50)
@@ -608,3 +618,26 @@ DELIMITER ;
 -- Pruebas:
 -- CALL sp_mascotadestacada('Firulais');  -- muestra a Luciana y 120
 -- CALL sp_mascotadestacada('Michi');     -- no muestra filas
+
+-- ------------------------------------------------------------
+-- NUEVO PROCEDIMIENTO
+-- ------------------------------------------------------------
+
+delimiter //
+create procedure sp_efectossesion(in p_nombre varchar(50))
+begin
+select Sessions.IDsession, Pets.nombre as mascota, count(EventLogs.IDlog) as cantidad
+from Sessions
+inner join Players on Sessions.IDplayer = Players.IDplayer
+inner join Pets on Sessions.IDpet = Pets.IDpet
+inner join SessionResults on Sessions.IDsession = SessionResults.IDsession
+inner join PetStateLogs on Sessions.IDsession = PetStateLogs.IDsession
+inner join EventLogs on Sessions.IDsession = EventLogs.IDsession
+where Players.nombre = p_nombre and SessionResults.duracion_total = 200 and PetStateLogs.hambre = 50 and Sessions.inicio > '2026-12-16'
+group by Sessions.IDsession, Pets.nombre
+order by Pets.nombre desc;
+end //
+delimiter ;
+
+-- Prueba:
+-- CALL sp_efectossesion('Luciana');  -- sesion 8, Firulais, 2
