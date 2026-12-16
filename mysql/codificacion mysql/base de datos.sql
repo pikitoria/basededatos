@@ -1,3 +1,10 @@
+--- Dado un nombre jugador mostrar cuantos efectos tuvo en cada session si 
+La duracion total de la session fue 200 
+si el Hambre de la mascota fue 50 
+Ordernalos por nombre de mascota descendentemente 
+y la fecha sea mayor al 12-16-2026.
+nombre jugador= parametro mostrar=select Eidlog
+
 CREATE DATABASE MascotaVirtual;
 USE MascotaVirtual;
 
